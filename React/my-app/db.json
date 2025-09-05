@@ -1,0 +1,147 @@
+{
+  "list": [
+    {
+      "id": "1757036247",
+      "name": "AI智能技术探索",
+      "descrip": "",
+      "period": [
+        "2024-12-31T16:00:00.000Z",
+        "2025-12-30T16:00:00.000Z"
+      ],
+      "status": "执行中",
+      "manager": "史一琳",
+      "updateTime": "2025-09-05T07:39:08.147Z",
+      "priority": "低"
+    },
+    {
+      "id": "1757056593",
+      "name": "基础能力提升",
+      "manager": "史一琳",
+      "status": "已完成",
+      "priority": "高",
+      "period": [
+        "2025-07-31T16:00:00.000Z",
+        "2025-08-30T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T07:47:13.043Z",
+      "descrip": "培养计划定量指标"
+    },
+    {
+      "id": "1757057044",
+      "name": "前端框架和组件库学习",
+      "manager": "史一琳",
+      "status": "执行中",
+      "priority": "高",
+      "period": [
+        "2025-08-31T16:00:00.000Z",
+        "2025-09-29T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T07:47:06.078Z",
+      "descrip": "培养计划定量指标"
+    },
+    {
+      "id": "1757058116",
+      "name": "linux",
+      "descrip": "培养计划定量指标",
+      "manager": "史一琳",
+      "status": "未启动",
+      "priority": "高",
+      "period": [
+        "2025-09-30T16:00:00.000Z",
+        "2025-10-30T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T07:47:00.192Z"
+    },
+    {
+      "id": "1757058185",
+      "name": "AI场景构架能力提升",
+      "descrip": "培养计划定量指标",
+      "manager": "史一琳",
+      "status": "未启动",
+      "priority": "高",
+      "period": [
+        "2025-10-31T16:00:00.000Z",
+        "2025-11-29T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T07:46:54.906Z"
+    },
+    {
+      "id": "1757058277",
+      "name": "架构管理知识学习",
+      "descrip": "培养计划定性指标",
+      "manager": "史一琳",
+      "status": "未启动",
+      "priority": "中",
+      "period": [
+        "2025-07-31T16:00:00.000Z",
+        "2025-11-29T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T07:46:40.764Z"
+    },
+    {
+      "id": "1757058338",
+      "name": "大模型知识学习",
+      "descrip": "培养计划定性指标",
+      "manager": "史一琳",
+      "status": "未启动",
+      "priority": "中",
+      "period": [
+        "2025-07-31T16:00:00.000Z",
+        "2025-11-29T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T07:46:22.445Z"
+    },
+    {
+      "id": "1757060433",
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "descrip": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "manager": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "未启动",
+      "priority": "低",
+      "period": [
+        "2025-09-04T16:00:00.000Z",
+        "2025-09-05T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T08:20:01.266Z"
+    },
+    {
+      "id": "1757060547",
+      "name": "yfhfghtf",
+      "descrip": "hgff",
+      "manager": "fhghfg",
+      "status": "已完成",
+      "priority": "中",
+      "period": [
+        "2025-10-05T16:00:00.000Z",
+        "2025-10-06T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T08:22:08.873Z"
+    },
+    {
+      "id": "1757060570",
+      "name": "姑姑",
+      "descrip": "各人各",
+      "manager": "热如果",
+      "status": "执行中",
+      "priority": "高",
+      "period": [
+        "2025-09-18T16:00:00.000Z",
+        "2025-09-26T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T08:22:30.242Z"
+    },
+    {
+      "id": "1757060590",
+      "name": "个人合同太热",
+      "descrip": "热帖",
+      "manager": "同日而语",
+      "status": "执行中",
+      "priority": "低",
+      "period": [
+        "2025-10-04T16:00:00.000Z",
+        "2025-10-12T16:00:00.000Z"
+      ],
+      "updateTime": "2025-09-05T08:22:53.684Z"
+    }
+  ]
+}
