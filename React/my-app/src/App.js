@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 import dayjs from "dayjs"
-import { EditTwoTone, DeleteTwoTone, WarningFilled } from "@ant-design/icons"
+import "./App.css"
 import {
   Table,
   Button,
@@ -14,7 +14,14 @@ import {
   DatePicker,
   Radio,
   AutoComplete,
+  Flex
 } from "antd"
+import {
+  EditTwoTone,
+  DeleteTwoTone,
+  WarningFilled,
+  SearchOutlined
+} from "@ant-design/icons"
 
 const { RangePicker } = DatePicker
 const { TextArea } = Input
@@ -73,7 +80,7 @@ const EditableCell = ({
 // 使用json-server模拟后端数据接口
 const server = axios.create({
   baseURL: "http://localhost:3004/list",
-  timeout: 1000
+  timeout: 10000
 })
 
 // App是项目根组件（渲染逻辑：App.js -> index.js -> ../public/index.html）
@@ -84,7 +91,8 @@ const App = () => {
   const [editingId, setEditingId] = useState("") // 正在编辑的任务的id
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false) // 是否展开删除任务对话框
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false) // 是否展开新建任务对话框
-  const [run, setRun] = useState(0)
+  const [options, setOptions] = useState([]) // 搜索框下拉菜单展示的选项
+  const [run, setRun] = useState(0) //更新触发重新渲染
 
   useEffect(() => {
     console.log("重新渲染")
@@ -144,23 +152,33 @@ const App = () => {
     setRun(run + 1)
   }
 
-  
-  
+  // value为用户输入的值
+  const onSearch = (value) => {
+    console.log("onSearch", value)
+    if (value) {
+      const filteredTasks = taskList.filter((item) =>
+        item.name.indexOf(value) !== -1
+      )
+      const filteredOptions = filteredTasks.map((item) => {
+        return {
+          label: item.name,
+          value: item.id
+        }
+      })
+      setOptions(filteredOptions)
+    } else {
+      setOptions([])
+    }
+  }
 
-
-  const [options, setOptions] = useState([]);
-  const handleSearch = (value) => {
-    console.log("handleSearch", value);
-  };
-  const handleSelect = (value) => {
-    console.log("onSelect", value);
-  };
-
-  
-
-
-
-  
+  // value为选中的option的value，即onSearch函数返回的value，即任务id
+  const onSelect = (value) => {
+    console.log("onSelect", value)
+    setTaskList(taskList.filter((item) =>
+      item.id === value
+    ))
+    setOptions([])
+  }
 
   const columns = [
     {
@@ -308,31 +326,35 @@ const App = () => {
   return (
     <div className="App">
       <Space direction="vertical" size="large" style={{display: "flex"}}>
-        {/* 搜索框 */}
-        <AutoComplete
-          popupMatchSelectWidth={252}
-          style={{ width: 300 }}
-          options={options}
-          onSelect={handleSelect}
-          onSearch={handleSearch}
-        >
-          <Input.Search
-            size="large"
-            placeholder="请输入任务名称或编号"
-            enterButton
-          />
-        </AutoComplete>
+        <Flex style={{ marginTop: "20px" }} justify="space-between">
+          {/* 新建任务按钮 */}
+          <Button type="primary" size="large" onClick={() => setIsCreateModalOpen(true)}>
+            新建任务
+          </Button>
 
-        {/* 新建任务按钮 */}
-        <Button type="primary" onClick={() => setIsCreateModalOpen(true)}>
-          新建任务
-        </Button>
+          {/* 搜索框 */}
+          <div className="searchBar">
+            <SearchOutlined />
+            <AutoComplete
+              style={{ width: 300 }}
+              variant="borderless"
+              placeholder="搜索任务名称"
+              options={options}
+              onSearch={onSearch}
+              onSelect={onSelect}
+              allowClear
+              onClear={() => setRun(run + 1)}
+            >
+            </AutoComplete>
+          </div>
+        </Flex>
 
         {/* 任务表格 */}
         <Form form={form} component={false}>
           <Table
             dataSource={taskList}
             columns={editableColumns}
+            pagination={{ position: ["none", "bottomCenter"] }}
             components={{
               body: { cell: EditableCell }
             }}
