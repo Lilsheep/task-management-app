@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 import dayjs from "dayjs"
+import "dayjs/locale/zh-cn"
 import "./App.css"
 import {
   Table,
@@ -107,19 +108,19 @@ const App = () => {
   // 创建表单实例
   const [form] = Form.useForm()
 
-  const onEdit = () => {
+  const onEdit = (record) => {
     // originData为表格原数据
     // 其中任务周期的类型转为<RangePicker/>组件可以接受的类型dayjs[]
     const originData = {
-      ...rowActive,
-      period: [dayjs(rowActive.period[0]), dayjs(rowActive.period[1])]
+      ...record,
+      period: [dayjs(record.period[0]), dayjs(record.period[1])]
     }
     // 设置表单初始值为originData
     form.setFieldsValue({
       id: "", name: "", descrip: "", period: "", status: "", manager: "", updateTime: "", priority: "",
       ...originData
     })
-    setEditingId(rowActive.id)     
+    setEditingId(record.id)     
   }
 
   const onUpdate = async () => {
@@ -289,7 +290,7 @@ const App = () => {
           (record.id === rowActive.id) && (
             <Space size="middle">
               <Tooltip title="编辑">
-                <EditTwoTone onClick={onEdit}/>
+                <EditTwoTone onClick={() => onEdit(record)}/>
               </Tooltip>
               <Tooltip title="删除">
                 <DeleteTwoTone onClick={() => setIsDeleteModalOpen(true)}/>
