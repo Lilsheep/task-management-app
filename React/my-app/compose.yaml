@@ -1,0 +1,14 @@
+services:
+  json-server:
+    image: clue/json-server
+    ports:
+      - 3004:80
+    volumes:
+      - ./db.json:/data/db.json
+
+  client:
+    build:
+      context: ./
+    ports:
+      - 3000:3000
+        
